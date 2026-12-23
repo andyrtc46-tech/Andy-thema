@@ -290,10 +290,10 @@ jobs:
 
       - name: Build APK
         env:
-          SIGN_KEYSTORE: ${{ (github.event_name == 'pull_request' || github.event_name == 'schedule') && format('{0}/scripts/signing/debug.keystore', github.workspace) || (steps.keystore.outputs.available == 'true' && format('{0}/release.jks', runner.temp) || '') }}
-          SIGN_KEY_ALIAS: ${{ (github.event_name == 'pull_request' || github.event_name == 'schedule') && 'androiddebugkey' || secrets.ANDROID_KEY_ALIAS }}
-          SIGN_STORE_PASS: ${{ (github.event_name == 'pull_request' || github.event_name == 'schedule') && 'android' || secrets.ANDROID_KEYSTORE_PASSWORD }}
-          SIGN_KEY_PASS: ${{ (github.event_name == 'pull_request' || github.event_name == 'schedule') && 'android' || secrets.ANDROID_KEY_PASSWORD }}
+          SIGN_KEYSTORE: ${{ steps.keystore.outputs.available == 'true' && format('{0}/release.jks', runner.temp) || format('{0}/scripts/signing/debug.keystore', github.workspace) }}
+          SIGN_KEY_ALIAS: ${{ steps.keystore.outputs.available == 'true' && secrets.ANDROID_KEY_ALIAS || 'androiddebugkey' }}
+          SIGN_STORE_PASS: ${{ steps.keystore.outputs.available == 'true' && secrets.ANDROID_KEYSTORE_PASSWORD || 'android' }}
+          SIGN_KEY_PASS: ${{ steps.keystore.outputs.available == 'true' && secrets.ANDROID_KEY_PASSWORD || 'android' }}
         run: bash scripts/ci-build-android.sh
 
       - name: Save ccache objects
