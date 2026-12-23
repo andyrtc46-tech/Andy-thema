@@ -1,0 +1,58 @@
+/* ------------------------------------------------------------------------- *
+ *                                                                           *
+ *                                 IMPORTANT                                 *
+ *                                                                           *
+ * ------------------------------------------------------------------------- *
+ *                                                                           *
+ * This is a Variant Theme (Style) for Yami named Lime Charcoal, built       *
+ * around Charcoal (#222222) and Lime Green (#89E900).                       *
+ *                                                                           *
+ * ------------------------------------------------------------------------- */
+
+@OBSThemeMeta {
+    name: 'Lime Charcoal';
+    id: 'com.obsproject.Yami.LimeCharcoal';
+    extends: 'com.obsproject.Yami';
+    author: 'Andy-thema';
+    dark: 'true';
+}
+
+@OBSThemeVars {
+    /* Lime Green Accent Scale (#89E900) */
+    --lime1: #B8F55C;
+    --lime2: #A0EF2E;
+    --lime3: #89E900;
+    --lime4: #6FB800;
+    --lime5: #558F00;
+    --lime6: #3C6600;
+
+    /* Charcoal Grey Scale (#222222) */
+    --grey1: #5E5E5E;
+    --grey2: #4E4E4E;
+    --grey3: #424242;
+    --grey4: #363636;
+    --grey5: #2B2B2B;
+    --grey6: #222222;
+    --grey7: #1A1A1A;
+    --grey8: #121212;
+
+    /* Base Theme Colors */
+    --bg_window: var(--grey7);
+    --bg_base: var(--grey6);
+    --bg_preview: var(--grey8);
+
+    --primary: var(--lime3);
+    --primary_light: var(--lime2);
+    --primary_lighter: var(--lime1);
+    --primary_dark: var(--lime4);
+    --primary_darker: var(--lime5);
+
+    --highlight_color: var(--lime3);
+
+    --green1: var(--lime1);
+    --green2: var(--lime2);
+    --green3: var(--lime3);
+    --green4: var(--lime4);
+    --green5: var(--lime5);
+    --green6: var(--lime6);
+}
