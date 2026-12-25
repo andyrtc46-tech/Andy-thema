@@ -207,6 +207,16 @@ if(TARGET OBS::lua)
   message(STATUS "obs-scripting: bundling ${_obslua_dir}/libobslua.so")
 endif()
 
+# Native SRTLA multi-link UDP relay JNI library
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/cmake/android/jni/CMakeLists.txt")
+  add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/cmake/android/jni" "${CMAKE_CURRENT_BINARY_DIR}/srtla-jni")
+  if(TARGET srtla)
+    add_dependencies(obs-studio srtla)
+    list(APPEND _extra_libs "$<TARGET_FILE:srtla>")
+    message(STATUS "android-srtla: bundling libsrtla.so")
+  endif()
+endif()
+
 # Optional verification-build hook: bundle official arm64-v8a libndi.so when
 # -DOBS_ANDROID_NDI_SDK_DIR=<path> is explicitly passed. Default CI leaves it unset.
 if(DEFINED OBS_ANDROID_NDI_SDK_DIR AND NOT OBS_ANDROID_NDI_SDK_DIR STREQUAL "")

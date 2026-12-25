@@ -137,6 +137,12 @@ public final class ObsSrtlaHost {
         sLocalPort = localPort > 0 ? localPort : DEFAULT_LOCAL_PORT;
         sRunning.set(true);
 
+        if (sNativeLoaded && !nativeStart(sRemoteHost, sRemotePort, sLocalPort)) {
+            Log.e(TAG, "nativeStart failed");
+            sRunning.set(false);
+            return false;
+        }
+
         registerTransportCallbacks();
         Log.i(TAG, "SRTLA host started: 127.0.0.1:" + sLocalPort + " -> " + sRemoteHost + ":" + sRemotePort);
         return true;
@@ -148,6 +154,10 @@ public final class ObsSrtlaHost {
     public static synchronized void stop() {
         if (!sRunning.getAndSet(false)) {
             return;
+        }
+
+        if (sNativeLoaded) {
+            nativeStop();
         }
 
         if (sConnectivityManager != null) {
@@ -236,6 +246,9 @@ public final class ObsSrtlaHost {
                     long handle = networkHandle(network);
                     sNetworks.put(handle, network);
                     sNetworkLabels.put(handle, label);
+                    if (sNativeLoaded) {
+                        nativeOnNetworkAvailable(handle, label);
+                    }
                     Log.i(TAG, "Network available: " + label + " (handle=" + handle + ")");
                 }
 
@@ -244,6 +257,9 @@ public final class ObsSrtlaHost {
                     long handle = networkHandle(network);
                     sNetworks.remove(handle);
                     sNetworkLabels.remove(handle);
+                    if (sNativeLoaded) {
+                        nativeOnNetworkLost(handle);
+                    }
                     Log.i(TAG, "Network lost: " + label + " (handle=" + handle + ")");
                 }
             };
