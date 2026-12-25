@@ -34,6 +34,7 @@ enum class ListOpt : int {
 	ShowAll = 1,
 	Custom,
 	WHIP,
+	SRTLA,
 };
 
 enum class Section : int {
@@ -43,7 +44,8 @@ enum class Section : int {
 
 bool OBSBasicSettings::IsCustomService() const
 {
-	return ui->service->currentData().toInt() == (int)ListOpt::Custom;
+	int opt = ui->service->currentData().toInt();
+	return opt == (int)ListOpt::Custom || opt == (int)ListOpt::SRTLA;
 }
 
 inline bool OBSBasicSettings::IsWHIP() const
@@ -502,6 +504,8 @@ void OBSBasicSettings::LoadServices(bool showAll)
 		ui->service->addItem(QTStr("WHIP"), QVariant((int)ListOpt::WHIP));
 	}
 
+	ui->service->addItem(QString("SRTLA"), QVariant((int)ListOpt::SRTLA));
+
 	if (!showAll) {
 		ui->service->addItem(QTStr("Basic.AutoConfig.StreamPage.Service.ShowAll"),
 				     QVariant((int)ListOpt::ShowAll));
@@ -587,6 +591,11 @@ void OBSBasicSettings::on_service_currentIndexChanged(int idx)
 		LoadServices(true);
 		ui->service->showPopup();
 		return;
+	}
+
+	if (ui->service->currentData().toInt() == (int)ListOpt::SRTLA &&
+	    !ui->customServer->text().startsWith("srtla://")) {
+		ui->customServer->setText("srtla://");
 	}
 
 	ServiceChanged();
