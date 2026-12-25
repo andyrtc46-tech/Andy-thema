@@ -47,8 +47,45 @@ public final class ObsSrtlaHost {
     private static volatile int sLocalPort = DEFAULT_LOCAL_PORT;
     private static volatile String sRemoteHost = "";
     private static volatile int sRemotePort = 0;
+    private static final boolean sNativeLoaded;
+
+    static {
+        boolean loaded = false;
+        try {
+            System.loadLibrary("srtla");
+            loaded = true;
+        } catch (UnsatisfiedLinkError e) {
+            Log.w(TAG, "Native libsrtla not bundled yet; multi-network host running in standby mode");
+        }
+        sNativeLoaded = loaded;
+    }
 
     private ObsSrtlaHost() {}
+
+    public static boolean isNativeAvailable() {
+        return sNativeLoaded;
+    }
+
+    /**
+     * Rewrites {@code srtla://host:port?query} into {@code srt://127.0.0.1:<localPort>?query}
+     * so OBS's built-in SRT output streams through the local SRTLA proxy.
+     * Returns the original URL unchanged if it does not use the {@code srtla://} scheme.
+     */
+    public static String rewriteToLocalSrtUrl(String url, int localPort) {
+        if (url == null || !url.startsWith("srtla://")) {
+            return url;
+        }
+        int port = localPort > 0 ? localPort : DEFAULT_LOCAL_PORT;
+        int queryIdx = url.indexOf('?');
+        String query = queryIdx >= 0 ? url.substring(queryIdx) : "";
+        return "srt://127.0.0.1:" + port + query;
+    }
+
+    // Native JNI bridge (implemented when libsrtla is bundled)
+    private static native boolean nativeStart(String remoteHost, int remotePort, int localPort);
+    private static native void nativeStop();
+    private static native void nativeOnNetworkAvailable(long networkHandle, String label);
+    private static native void nativeOnNetworkLost(long networkHandle);
 
     public static boolean isRunning() {
         return sRunning.get();

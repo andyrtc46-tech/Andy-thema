@@ -22,6 +22,7 @@ dep_version() {
     x265)     echo 3.6 ;;
     aom)      echo 3.10.0 ;;
     srt)      echo 1.5.4 ;;
+    srtla)    echo main ;;
     cjson)    echo 1.7.19 ;;
     librist)  echo 0.2.11 ;;
     libxml2)  echo 2.15.4 ;;
@@ -50,6 +51,7 @@ dep_url() {
     jansson)  echo "https://github.com/akheron/jansson/archive/refs/tags/v${v}.tar.gz" ;;
     x264)     echo "https://code.videolan.org/videolan/x264/-/archive/${v}/x264-${v}.tar.bz2" ;;
     srt)      echo "https://github.com/Haivision/srt/archive/refs/tags/v${v}.tar.gz" ;;
+    srtla)    echo "https://github.com/BELABOX/srtla/archive/refs/heads/${v}.tar.gz" ;;
     cjson)    echo "https://github.com/DaveGamble/cJSON/archive/refs/tags/v${v}.tar.gz" ;;
     librist)  echo "https://deb.debian.org/debian/pool/main/libr/librist/librist_${v}+dfsg.orig.tar.xz" ;;
     libxml2)  echo "https://download.gnome.org/sources/libxml2/${v%.*}/libxml2-${v}.tar.xz" ;;
