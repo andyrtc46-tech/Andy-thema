@@ -251,7 +251,7 @@ public final class ObsSrtlaHost {
             try {
                 sConnectivityManager.requestNetwork(request, callback);
                 sCallbacks.add(callback);
-            } catch (SecurityException | RuntimeException e) {
+            } catch (RuntimeException e) {
                 Log.w(TAG, "Could not request network " + label + ": " + e.getMessage());
             }
         }
