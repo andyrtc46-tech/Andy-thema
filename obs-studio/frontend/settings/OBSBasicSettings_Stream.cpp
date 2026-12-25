@@ -704,7 +704,7 @@ QString OBSBasicSettings::FindProtocol()
 			return QString("RTMPS");
 		}
 
-		if (server.startsWith("srt://")) {
+		if (server.startsWith("srt://") || server.startsWith("srtla://")) {
 			return QString("SRT");
 		}
 
